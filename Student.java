@@ -5,28 +5,38 @@ public class Student {
     String name;
     double marks;
 
-    void displayDetails() {
+    public Student(int rollNumber, String name, double marks) {
+        this.rollNumber = rollNumber;
+        this.name = name;
+        this.marks = marks;
+    }
 
-        System.out.println("Roll Number: " + rollNumber);
-        System.out.println("Name: " + name);
-        System.out.println("Marks: " + marks);
+    String getGrade() {
 
         if (marks >= 90) {
-            System.out.println("Grade: A+");
+            return "A+";
         }
         else if (marks >= 80) {
-            System.out.println("Grade: A");
+            return "A";
         }
         else if (marks >= 70) {
-            System.out.println("Grade: B");
+            return "B";
         }
         else if (marks >= 60) {
-            System.out.println("Grade: C");
+            return "C";
         }
         else {
-            System.out.println("Grade: Needs Improvement");
+            return "Needs Improvement";
         }
+    }
 
-        System.out.println("----------------------");
+    void displayDetails() {
+
+        System.out.println("------------------------------");
+        System.out.println("Roll Number : " + rollNumber);
+        System.out.println("Name        : " + name);
+        System.out.println("Marks       : " + marks);
+        System.out.println("Grade       : " + getGrade());
+        System.out.println("------------------------------");
     }
 }

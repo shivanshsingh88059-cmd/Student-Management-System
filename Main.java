@@ -1,272 +1,499 @@
 
-import java.util.Scanner;
 import java.util.ArrayList;
+import java.util.Scanner;
+import java.io.*;
 
 public class Main {
 
+    static Scanner sc = new Scanner(System.in);
+    static ArrayList<Student> students = new ArrayList<>();
+
+    static final String FILE_NAME = "students.txt";
+
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
+        loadData();
 
-        ArrayList<Student> students = new ArrayList<>();
+        int choice;
 
-        int choice = 0;
-
-        while (choice != 7) {
+        do {
 
             System.out.println("\n===== STUDENT MANAGEMENT SYSTEM =====");
             System.out.println("1. Add Student");
             System.out.println("2. Display All Students");
-            System.out.println("3. Search Student");
+            System.out.println("3. Search by Roll Number");
             System.out.println("4. Calculate Class Average");
             System.out.println("5. Update Student");
             System.out.println("6. Delete Student");
-            System.out.println("7. Exit");
+            System.out.println("7. Find Topper");
+            System.out.println("8. Find Lowest Scorer");
+            System.out.println("9. Search by Name");
+            System.out.println("10. Sort by Marks");
+            System.out.println("11. Sort by Roll Number");
+            System.out.println("12. Total Student Count");
+            System.out.println("13. Exit");
 
-            System.out.print("Enter your choice: ");
-            choice = sc.nextInt();
+            choice = readInt("Enter your choice: ");
 
             switch (choice) {
 
-                // 1. ADD STUDENT
                 case 1:
-
-                    System.out.print("Enter Roll Number: ");
-                    int roll = sc.nextInt();
-
-                    boolean duplicate = false;
-
-                    for (int i = 0; i < students.size(); i++) {
-
-                        if (students.get(i).rollNumber == roll) {
-                            duplicate = true;
-                            break;
-                        }
-                    }
-
-                    if (duplicate) {
-                        System.out.println("Roll Number already exists.");
-                        break;
-                    }
-
-                    Student s = new Student();
-
-                    s.rollNumber = roll;
-
-                    sc.nextLine();
-
-                    System.out.print("Enter Name: ");
-                    s.name = sc.nextLine();
-
-                    System.out.print("Enter Marks: ");
-                    double marks = sc.nextDouble();
-
-                    if (marks < 0 || marks > 100) {
-                        System.out.println("Invalid marks! Enter marks between 0 and 100.");
-                        break;
-                    }
-
-                    s.marks = marks;
-
-                    students.add(s);
-
-                    System.out.println("Student added successfully.");
-
+                    addStudent();
                     break;
 
-
-                // 2. DISPLAY ALL STUDENTS
                 case 2:
-
-                    if (students.size() == 0) {
-                        System.out.println("No students available.");
-                    }
-                    else {
-
-                        for (int i = 0; i < students.size(); i++) {
-                            students.get(i).displayDetails();
-                        }
-                    }
-
+                    displayStudents();
                     break;
 
-
-                // 3. SEARCH STUDENT
                 case 3:
-
-                    if (students.size() == 0) {
-                        System.out.println("No students available.");
-                    }
-                    else {
-
-                        System.out.print("Enter Roll Number to Search: ");
-                        int searchRoll = sc.nextInt();
-
-                        boolean found = false;
-
-                        for (int i = 0; i < students.size(); i++) {
-
-                            if (students.get(i).rollNumber == searchRoll) {
-
-                                students.get(i).displayDetails();
-                                found = true;
-                                break;
-                            }
-                        }
-
-                        if (found == false) {
-                            System.out.println("Student not found.");
-                        }
-                    }
-
+                    searchStudent();
                     break;
 
-
-                // 4. CALCULATE CLASS AVERAGE
                 case 4:
-
-                    if (students.size() == 0) {
-                        System.out.println("No students available.");
-                    }
-                    else {
-
-                        double totalMarks = 0;
-
-                        for (int i = 0; i < students.size(); i++) {
-                            totalMarks = totalMarks + students.get(i).marks;
-                        }
-
-                        double average = totalMarks / students.size();
-
-                        System.out.println("Class Average: " + average);
-                    }
-
+                    calculateAverage();
                     break;
 
-
-                // 5. UPDATE STUDENT
                 case 5:
-
-                    if (students.size() == 0) {
-                        System.out.println("No students available.");
-                    }
-                    else {
-
-                        System.out.print("Enter Roll Number to Update: ");
-                        int updateRoll = sc.nextInt();
-
-                        boolean foundUpdate = false;
-
-                        for (int i = 0; i < students.size(); i++) {
-
-                            if (students.get(i).rollNumber == updateRoll) {
-
-                                System.out.print("Enter New Roll Number: ");
-                                int newRoll = sc.nextInt();
-
-                                boolean duplicateUpdate = false;
-
-                                for (int j = 0; j < students.size(); j++) {
-
-                                    if (students.get(j).rollNumber == newRoll && j != i) {
-                                        duplicateUpdate = true;
-                                        break;
-                                    }
-                                }
-
-                                if (duplicateUpdate) {
-                                    System.out.println("This Roll Number already exists.");
-                                    break;
-                                }
-
-                                sc.nextLine();
-
-                                System.out.print("Enter New Name: ");
-                                String newName = sc.nextLine();
-
-                                System.out.print("Enter New Marks: ");
-                                double newMarks = sc.nextDouble();
-
-                                if (newMarks < 0 || newMarks > 100) {
-                                    System.out.println("Invalid marks! Enter marks between 0 and 100.");
-                                    break;
-                                }
-
-                                students.get(i).rollNumber = newRoll;
-                                students.get(i).name = newName;
-                                students.get(i).marks = newMarks;
-
-                                System.out.println("Student updated successfully.");
-
-                                foundUpdate = true;
-                                break;
-                            }
-                        }
-
-                        if (foundUpdate == false) {
-                            System.out.println("Student not found or update cancelled.");
-                        }
-                    }
-
+                    updateStudent();
                     break;
 
-
-                // 6. DELETE STUDENT
                 case 6:
-
-                    if (students.size() == 0) {
-                        System.out.println("No students available.");
-                    }
-                    else {
-
-                        System.out.print("Enter Roll Number to Delete: ");
-                        int deleteRoll = sc.nextInt();
-
-                        boolean foundDelete = false;
-
-                        for (int i = 0; i < students.size(); i++) {
-
-                            if (students.get(i).rollNumber == deleteRoll) {
-
-                                System.out.print("Are you sure? Enter 1 for Yes, 0 for No: ");
-                                int confirm = sc.nextInt();
-
-                                if (confirm == 1) {
-
-                                    students.remove(i);
-                                    System.out.println("Student deleted successfully.");
-                                }
-                                else {
-                                    System.out.println("Delete cancelled.");
-                                }
-
-                                foundDelete = true;
-                                break;
-                            }
-                        }
-
-                        if (foundDelete == false) {
-                            System.out.println("Student not found.");
-                        }
-                    }
-
+                    deleteStudent();
                     break;
 
-
-                // 7. EXIT
                 case 7:
-
-
-                    System.out.println("Thank you !");
+                    findTopper();
                     break;
 
+                case 8:
+                    findLowestScorer();
+                    break;
+
+                case 9:
+                    searchByName();
+                    break;
+
+                case 10:
+                    sortByMarks();
+                    break;
+
+                case 11:
+                    sortByRollNumber();
+                    break;
+
+                case 12:
+                    System.out.println("Total Students: " + students.size());
+                    break;
+
+                case 13:
+                    saveData();
+                    System.out.println("Thank you for using Student Management System!");
+                    break;
 
                 default:
+                    System.out.println("Invalid choice. Try again.");
+            }
 
-                    System.out.println("Invalid Choice.");
+        } while (choice != 13);
+
+        sc.close();
+    }
+
+    // INPUT VALIDATION
+
+    static int readInt(String message) {
+
+        while (true) {
+
+            System.out.print(message);
+
+            if (sc.hasNextInt()) {
+                return sc.nextInt();
+            }
+
+            System.out.println("Invalid input! Enter an integer.");
+            sc.next();
+        }
+    }
+
+    static double readDouble(String message) {
+
+        while (true) {
+
+            System.out.print(message);
+
+            if (sc.hasNextDouble()) {
+                return sc.nextDouble();
+            }
+
+            System.out.println("Invalid input! Enter a number.");
+            sc.next();
+        }
+    }
+
+    static String readName(String message) {
+
+        while (true) {
+
+            System.out.print(message);
+            String name = sc.nextLine().trim();
+
+            if (!name.isEmpty()) {
+                return name;
+            }
+
+            System.out.println("Name cannot be empty.");
+        }
+    }
+
+    static double readMarks() {
+
+        while (true) {
+
+            double marks = readDouble("Enter Marks: ");
+
+            if (marks >= 0 && marks <= 100) {
+                return marks;
+            }
+
+            System.out.println("Marks must be between 0 and 100.");
+        }
+    }
+
+    // FIND STUDENT INDEX
+
+    static int findStudentIndex(int roll) {
+
+        for (int i = 0; i < students.size(); i++) {
+
+            if (students.get(i).rollNumber == roll) {
+                return i;
             }
         }
 
-        sc.close();
+        return -1;
+    }
+
+    // ADD STUDENT
+
+    static void addStudent() {
+
+        int roll = readInt("Enter Roll Number: ");
+
+        if (roll <= 0) {
+            System.out.println("Roll Number must be positive.");
+            return;
+        }
+
+        if (findStudentIndex(roll) != -1) {
+            System.out.println("Roll Number already exists.");
+            return;
+        }
+
+        sc.nextLine();
+
+        String name = readName("Enter Name: ");
+        double marks = readMarks();
+
+        Student s = new Student(roll, name, marks);
+
+        students.add(s);
+
+        saveData();
+
+        System.out.println("Student added successfully.");
+    }
+
+    // DISPLAY STUDENTS
+
+    static void displayStudents() {
+
+        if (students.isEmpty()) {
+            System.out.println("No students available.");
+            return;
+        }
+
+        for (int i = 0; i < students.size(); i++) {
+            students.get(i).displayDetails();
+        }
+    }
+
+    // SEARCH BY ROLL NUMBER
+
+    static void searchStudent() {
+
+        int roll = readInt("Enter Roll Number to Search: ");
+
+        int index = findStudentIndex(roll);
+
+        if (index == -1) {
+            System.out.println("Student not found.");
+        }
+        else {
+            students.get(index).displayDetails();
+        }
+    }
+
+    // CLASS AVERAGE
+
+    static void calculateAverage() {
+
+        if (students.isEmpty()) {
+            System.out.println("No students available.");
+            return;
+        }
+
+        double total = 0;
+
+        for (int i = 0; i < students.size(); i++) {
+            total += students.get(i).marks;
+        }
+
+        double average = total / students.size();
+
+        System.out.println("Class Average: " + average);
+    }
+
+    // UPDATE STUDENT
+
+    static void updateStudent() {
+
+        int roll = readInt("Enter Roll Number to Update: ");
+
+        int index = findStudentIndex(roll);
+
+        if (index == -1) {
+            System.out.println("Student not found.");
+            return;
+        }
+
+        Student s = students.get(index);
+
+        int newRoll = readInt("Enter New Roll Number: ");
+
+        if (newRoll <= 0) {
+            System.out.println("Roll Number must be positive.");
+            return;
+        }
+
+        int duplicateIndex = findStudentIndex(newRoll);
+
+        if (duplicateIndex != -1 && duplicateIndex != index) {
+            System.out.println("Roll Number already exists.");
+            return;
+        }
+
+        sc.nextLine();
+
+        String newName = readName("Enter New Name: ");
+        double newMarks = readMarks();
+
+        s.rollNumber = newRoll;
+        s.name = newName;
+        s.marks = newMarks;
+
+        saveData();
+
+        System.out.println("Student updated successfully.");
+    }
+
+    // DELETE STUDENT
+
+    static void deleteStudent() {
+
+        int roll = readInt("Enter Roll Number to Delete: ");
+
+        int index = findStudentIndex(roll);
+
+        if (index == -1) {
+            System.out.println("Student not found.");
+            return;
+        }
+
+        System.out.print("Are you sure? Enter 1 for Yes, 0 for No: ");
+        int confirm = readInt("");
+
+        if (confirm == 1) {
+
+            students.remove(index);
+            saveData();
+
+            System.out.println("Student deleted successfully.");
+        }
+        else {
+            System.out.println("Delete cancelled.");
+        }
+    }
+
+    // FIND TOPPER
+
+    static void findTopper() {
+
+        if (students.isEmpty()) {
+            System.out.println("No students available.");
+            return;
+        }
+
+        Student topper = students.get(0);
+
+        for (int i = 1; i < students.size(); i++) {
+
+            if (students.get(i).marks > topper.marks) {
+                topper = students.get(i);
+            }
+        }
+
+        System.out.println("\n===== CLASS TOPPER =====");
+        topper.displayDetails();
+    }
+
+    // FIND LOWEST SCORER
+
+    static void findLowestScorer() {
+
+        if (students.isEmpty()) {
+            System.out.println("No students available.");
+            return;
+        }
+
+        Student lowest = students.get(0);
+
+        for (int i = 1; i < students.size(); i++) {
+
+            if (students.get(i).marks < lowest.marks) {
+                lowest = students.get(i);
+            }
+        }
+
+        System.out.println("\n===== LOWEST SCORER =====");
+        lowest.displayDetails();
+    }
+
+    // SEARCH BY NAME
+
+    static void searchByName() {
+
+        sc.nextLine();
+
+        String searchName = readName("Enter Student Name: ");
+
+        boolean found = false;
+
+        for (int i = 0; i < students.size(); i++) {
+
+            if (students.get(i).name.equalsIgnoreCase(searchName)) {
+
+                students.get(i).displayDetails();
+                found = true;
+            }
+        }
+
+        if (!found) {
+            System.out.println("Student not found.");
+        }
+    }
+
+    // SORT BY MARKS (HIGHEST TO LOWEST)
+
+    static void sortByMarks() {
+
+        for (int i = 0; i < students.size() - 1; i++) {
+
+            for (int j = 0; j < students.size() - i - 1; j++) {
+
+                if (students.get(j).marks < students.get(j + 1).marks) {
+
+                    Student temp = students.get(j);
+
+                    students.set(j, students.get(j + 1));
+                    students.set(j + 1, temp);
+                }
+            }
+        }
+
+        System.out.println("Students sorted by marks.");
+        displayStudents();
+    }
+
+    // SORT BY ROLL NUMBER
+
+    static void sortByRollNumber() {
+
+        for (int i = 0; i < students.size() - 1; i++) {
+
+            for (int j = 0; j < students.size() - i - 1; j++) {
+
+                if (students.get(j).rollNumber > students.get(j + 1).rollNumber) {
+
+                    Student temp = students.get(j);
+
+                    students.set(j, students.get(j + 1));
+                    students.set(j + 1, temp);
+                }
+            }
+        }
+
+        System.out.println("Students sorted by roll number.");
+        displayStudents();
+    }
+
+    // SAVE DATA TO FILE
+
+    static void saveData() {
+
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(FILE_NAME))) {
+
+            for (int i = 0; i < students.size(); i++) {
+
+                Student s = students.get(i);
+
+                writer.write(s.rollNumber + "," + s.name.replace(",", " ") + "," + s.marks);
+                writer.newLine();
+            }
+
+        }
+        catch (IOException e) {
+            System.out.println("Error saving data: " + e.getMessage());
+        }
+    }
+
+    // LOAD DATA FROM FILE
+
+    static void loadData() {
+
+        File file = new File(FILE_NAME);
+
+        if (!file.exists()) {
+            return;
+        }
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+
+                String[] data = line.split(",");
+
+                if (data.length == 3) {
+
+                    int roll = Integer.parseInt(data[0]);
+                    String name = data[1];
+                    double marks = Double.parseDouble(data[2]);
+
+                    if (roll > 0 && marks >= 0 && marks <= 100
+                            && findStudentIndex(roll) == -1) {
+
+                        students.add(new Student(roll, name, marks));
+                    }
+                }
+            }
+
+            System.out.println("Student data loaded successfully.");
+
+        }
+        catch (IOException | NumberFormatException e) {
+            System.out.println("Error loading data: " + e.getMessage());
+        }
     }
 }

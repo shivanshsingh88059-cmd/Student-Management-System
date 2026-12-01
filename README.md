@@ -64,3 +64,14 @@ Student records are stored in `students.txt` using file handling. Previously sav
 ## Project Purpose
 
 This project was created to practice Java programming concepts, including classes, objects, ArrayList, methods, loops, conditional statements, input validation, and file handling.
+
+## 📸 Project Screenshots
+
+### Main Menu
+![Main Menu](Screenshots/main-menu.png)
+
+### Display All Students
+![Display Students](Screenshots/display-student.png)
+
+### Topper Details
+![Topper Result](Screenshots/topper-result.png)
